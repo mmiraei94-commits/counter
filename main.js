@@ -3,9 +3,22 @@ const resultElement = document.getElementById("result");
 const btnDecreaseElement = document.getElementById("btnDecrease");
 const btnResetElement = document.getElementById("btnReset");
 const btnIncreaseElement = document.getElementById("btnIncrease");
-let count=0;
+let count = 0;
 
-document.addEventListener.("click", ()=> {
-
-}))
-
+btnDecreaseElement.addEventListener("click", function () {
+  count--;
+  resultElement.textContent = count;
+  if (count < 0) resultElement.style.color = "red";
+  if (count == 0) resultElement.style.color = "black";
+});
+btnResetElement.addEventListener("click", function () {
+  count = 0;
+  resultElement.textContent = count;
+  resultElement.style.color = "black";
+});
+btnIncreaseElement.addEventListener("click", function () {
+  count++;
+  resultElement.textContent = count;
+  if (count > 0) resultElement.style.color = "green";
+  if (count == 0) resultElement.style.color = "black";
+});
